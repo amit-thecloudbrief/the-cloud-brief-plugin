@@ -2,7 +2,14 @@
   "mcpServers": {
     "the-cloud-brief": {
       "type": "http",
-      "url": "https://thecloudbrief.com/mcp"
+      "url": "https://thecloudbrief.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth2"
+          }
+        }
+      }
     }
   }
 }
