@@ -6,7 +6,7 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth2"
+            "type": "mixed"
           }
         }
       }

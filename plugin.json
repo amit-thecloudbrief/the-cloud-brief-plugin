@@ -30,7 +30,7 @@
       "displayName": "The Cloud Brief",
       "category": "Productivity & IT Administration",
       "auth": {
-        "type": "oauth2",
+        "type": "mixed",
         "resourceMetadataUrl": "https://thecloudbrief.com/.well-known/oauth-protected-resource"
       },
       "supportEmail": "amit@thecloudbrief.com",
