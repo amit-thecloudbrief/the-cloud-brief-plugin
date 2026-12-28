@@ -2,8 +2,7 @@
   "mcpServers": {
     "the-cloud-brief": {
       "type": "http",
-      "url": "https://thecloudbrief.com/mcp",
-      "description": "The Cloud Brief remote MCP server (public Workspace tools plus OAuth 2.1 subscriber-gated weekly admin and end-user digests)."
+      "url": "https://thecloudbrief.com/mcp"
     }
   }
 }
