@@ -1,6 +1,6 @@
 {
   "name": "the-cloud-brief",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Independent Google Workspace and Cloud admin briefing, plan comparisons, limits, Microsoft 365 equivalents, live email authentication checks, and subscriber-only weekly admin and employee digests.",
   "author": {
     "name": "Amit Kumar Acharya",
@@ -25,70 +25,68 @@
     "./skills/weekly-admin-rollout",
     "./skills/email-auth-audit"
   ],
+  "interface": {
+    "displayName": "The Cloud Brief",
+    "shortDescription": "Workspace & Cloud admin tools",
+    "longDescription": "Independent Google Workspace and Cloud admin briefing, plan comparisons, limits, Microsoft 365 equivalents, live email authentication checks (MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI), and subscriber-only weekly admin and employee HTML digests.",
+    "developerName": "The Cloud Brief",
+    "category": "Productivity",
+    "websiteURL": "https://thecloudbrief.com",
+    "supportURL": "https://thecloudbrief.com/about",
+    "privacyPolicyURL": "https://thecloudbrief.com/privacy",
+    "termsOfServiceURL": "https://thecloudbrief.com/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Check SPF, DKIM, DMARC, and MTA-STS for example.com",
+      "Compare Google Workspace Business Standard and Enterprise Plus",
+      "What Google Workspace changes are turning on by default soon?"
+    ]
+  },
   "extensions": {
     "com.openai": {
-      "interface": {
-        "displayName": "The Cloud Brief",
-        "shortDescription": "Workspace & Cloud admin tools",
-        "longDescription": "Independent Google Workspace and Cloud admin briefing, plan comparisons, limits, Microsoft 365 equivalents, live email authentication checks (MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI), and subscriber-only weekly admin and employee HTML digests.",
-        "developerName": "The Cloud Brief",
-        "category": "Productivity",
-        "websiteURL": "https://thecloudbrief.com",
-        "supportURL": "https://thecloudbrief.com/about",
-        "privacyPolicyURL": "https://thecloudbrief.com/privacy",
-        "termsOfServiceURL": "https://thecloudbrief.com/terms",
-        "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png",
-        "defaultPrompt": [
-          "Check SPF, DKIM, DMARC, and MTA-STS for example.com",
-          "Compare Google Workspace Business Standard and Enterprise Plus",
-          "What Google Workspace changes are turning on by default soon?"
-        ]
-      },
       "review": {
-        "test_cases": {
-          "positive": [
-            {
-              "prompt": "Check SPF, DKIM, DMARC, and MTA-STS records for google.com and summarize any fixes needed.",
-              "tools_triggered": ["check_email_auth"],
-              "expected_behavior": "Calls check_email_auth with domain google.com and summarizes MX provider, check statuses, and Google source links."
-            },
-            {
-              "prompt": "Compare Google Workspace Business Standard and Enterprise Plus features.",
-              "tools_triggered": ["get_plan_features"],
-              "expected_behavior": "Calls get_plan_features for business-standard and enterprise-plus and lists feature differences with official Google source links and no prices."
-            },
-            {
-              "prompt": "What is the item limit in a Google Workspace shared drive?",
-              "tools_triggered": ["get_limits"],
-              "expected_behavior": "Calls get_limits for shared drive items and returns the confirmed limit, last checked date, and Google documentation link."
-            },
-            {
-              "prompt": "What is the closest Google Workspace equivalent to Microsoft Intune and which plans include it?",
-              "tools_triggered": ["translate_microsoft_365"],
-              "expected_behavior": "Calls translate_microsoft_365 with query Intune and explains the closest Workspace match, differences, and plan availability."
-            },
-            {
-              "prompt": "Which Google Workspace changes are turning on by default soon and how do admins control them?",
-              "tools_triggered": ["get_changes_on_by_default"],
-              "expected_behavior": "Calls get_changes_on_by_default and lists upcoming default-on changes, rollout dates when stated, Admin console settings, and Google announcement links."
-            }
-          ],
-          "negative": [
-            {
-              "prompt": "Book a flight from Pune to Delhi for next Tuesday under 6000 INR.",
-              "expected_behavior": "Does not trigger The Cloud Brief tools because travel booking is unrelated to Google Workspace administration."
-            },
-            {
-              "prompt": "Write a Python script to sort a CSV file by the second column.",
-              "expected_behavior": "Does not trigger The Cloud Brief tools because general Python programming does not require Workspace admin data."
-            },
-            {
-              "prompt": "What is the current per-user monthly price of Google Workspace Enterprise Plus in USD?",
-              "expected_behavior": "Does not fabricate pricing; explains that The Cloud Brief does not cover pricing and directs the user to Google's pricing page."
-            }
-          ]
-        }
+        "test_cases": [
+          {
+            "prompt": "Check SPF, DKIM, DMARC, and MTA-STS records for google.com and summarize any fixes needed.",
+            "tools_triggered": ["check_email_auth"],
+            "expected_behavior": "Calls check_email_auth with domain google.com and summarizes MX provider, check statuses, and Google source links."
+          },
+          {
+            "prompt": "Compare Google Workspace Business Standard and Enterprise Plus features.",
+            "tools_triggered": ["get_plan_features"],
+            "expected_behavior": "Calls get_plan_features for business-standard and enterprise-plus and lists feature differences with official Google source links and no prices."
+          },
+          {
+            "prompt": "What is the item limit in a Google Workspace shared drive?",
+            "tools_triggered": ["get_limits"],
+            "expected_behavior": "Calls get_limits for shared drive items and returns the confirmed limit, last checked date, and Google documentation link."
+          },
+          {
+            "prompt": "What is the closest Google Workspace equivalent to Microsoft Intune and which plans include it?",
+            "tools_triggered": ["translate_microsoft_365"],
+            "expected_behavior": "Calls translate_microsoft_365 with query Intune and explains the closest Workspace match, differences, and plan availability."
+          },
+          {
+            "prompt": "Which Google Workspace changes are turning on by default soon and how do admins control them?",
+            "tools_triggered": ["get_changes_on_by_default"],
+            "expected_behavior": "Calls get_changes_on_by_default and lists upcoming default-on changes, rollout dates when stated, Admin console settings, and Google announcement links."
+          }
+        ],
+        "negative_test_cases": [
+          {
+            "prompt": "Book a flight from Pune to Delhi for next Tuesday under 6000 INR.",
+            "expected_behavior": "Does not trigger The Cloud Brief tools because travel booking is unrelated to Google Workspace administration."
+          },
+          {
+            "prompt": "Write a Python script to sort a CSV file by the second column.",
+            "expected_behavior": "Does not trigger The Cloud Brief tools because general Python programming does not require Workspace admin data."
+          },
+          {
+            "prompt": "What is the current per-user monthly price of Google Workspace Enterprise Plus in USD?",
+            "expected_behavior": "Does not fabricate pricing; explains that The Cloud Brief does not cover pricing and directs the user to Google's pricing page."
+          }
+        ]
       }
     }
   }
