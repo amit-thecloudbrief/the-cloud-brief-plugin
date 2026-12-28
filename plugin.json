@@ -1,0 +1,41 @@
+{
+  "name": "the-cloud-brief",
+  "version": "1.0.0",
+  "description": "Google Workspace and Gemini updates, plan comparisons, limits, Microsoft 365 equivalents, email authentication checks, and subscriber-only weekly admin and employee briefings.",
+  "author": {
+    "name": "Amit Kumar Acharya",
+    "email": "amit@thecloudbrief.com",
+    "url": "https://thecloudbrief.com"
+  },
+  "homepage": "https://thecloudbrief.com",
+  "privacyPolicyUrl": "https://thecloudbrief.com/privacy",
+  "termsOfServiceUrl": "https://thecloudbrief.com/terms",
+  "license": "Proprietary",
+  "keywords": [
+    "google-workspace",
+    "gemini",
+    "it-admin",
+    "email-security",
+    "dmarc",
+    "microsoft-365",
+    "newsletter"
+  ],
+  "mcpServers": "./mcp.json",
+  "skills": [
+    "./skills/weekly-admin-rollout",
+    "./skills/email-auth-audit"
+  ],
+  "extensions": {
+    "com.openai": {
+      "displayName": "The Cloud Brief",
+      "category": "Productivity & IT Administration",
+      "auth": {
+        "type": "oauth2",
+        "resourceMetadataUrl": "https://thecloudbrief.com/.well-known/oauth-protected-resource"
+      },
+      "supportEmail": "amit@thecloudbrief.com",
+      "privacyPolicyUrl": "https://thecloudbrief.com/privacy",
+      "termsOfServiceUrl": "https://thecloudbrief.com/terms"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "the-cloud-brief",
+  "version": "1.0.0",
+  "description": "Google Workspace and Gemini updates, plan comparisons, limits, Microsoft 365 equivalents, email authentication checks, and subscriber-only weekly admin and employee digests.",
+  "author": {
+    "name": "Amit Kumar Acharya",
+    "email": "amit@thecloudbrief.com",
+    "url": "https://thecloudbrief.com"
+  },
+  "homepage": "https://thecloudbrief.com",
+  "keywords": [
+    "google-workspace",
+    "gemini",
+    "it-admin",
+    "dmarc",
+    "email-auth",
+    "microsoft-365"
+  ],
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
+}

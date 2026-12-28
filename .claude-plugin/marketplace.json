@@ -1,0 +1,24 @@
+{
+  "name": "the-cloud-brief-marketplace",
+  "owner": {
+    "name": "Amit Kumar Acharya",
+    "email": "amit@thecloudbrief.com",
+    "url": "https://thecloudbrief.com"
+  },
+  "description": "Official plugin listing for The Cloud Brief, an independent Google Workspace and Gemini briefing for IT admins.",
+  "plugins": [
+    {
+      "name": "the-cloud-brief",
+      "source": "./",
+      "description": "Google Workspace and Gemini updates, plan comparisons, limits, Microsoft 365 equivalents, email auth audits, and subscriber-only weekly digests.",
+      "version": "1.0.0",
+      "homepage": "https://thecloudbrief.com",
+      "keywords": [
+        "google-workspace",
+        "gemini",
+        "it-admin",
+        "email-auth"
+      ]
+    }
+  ]
+}
