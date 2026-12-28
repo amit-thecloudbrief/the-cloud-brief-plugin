@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "the-cloud-brief": {
-      "type": "http",
+      "type": "streamable-http",
       "url": "https://thecloudbrief.com/mcp",
       "extensions": {
         "com.openai": {
