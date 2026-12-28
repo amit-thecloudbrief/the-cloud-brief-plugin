@@ -33,6 +33,10 @@
         "type": "mixed",
         "authorizationUrl": "https://thecloudbrief.com/oauth/authorize",
         "tokenUrl": "https://thecloudbrief.com/oauth/token",
+        "registrationUrl": "https://thecloudbrief.com/oauth/register",
+        "client": {
+          "mode": "cimd"
+        },
         "resourceMetadataUrl": "https://thecloudbrief.com/.well-known/oauth-protected-resource"
       },
       "supportEmail": "amit@thecloudbrief.com",

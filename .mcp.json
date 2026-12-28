@@ -8,7 +8,11 @@
           "auth": {
             "type": "mixed",
             "authorizationUrl": "https://thecloudbrief.com/oauth/authorize",
-            "tokenUrl": "https://thecloudbrief.com/oauth/token"
+            "tokenUrl": "https://thecloudbrief.com/oauth/token",
+            "registrationUrl": "https://thecloudbrief.com/oauth/register",
+            "client": {
+              "mode": "cimd"
+            }
           }
         }
       }
