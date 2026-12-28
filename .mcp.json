@@ -6,7 +6,9 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "mixed"
+            "type": "mixed",
+            "authorizationUrl": "https://thecloudbrief.com/oauth/authorize",
+            "tokenUrl": "https://thecloudbrief.com/oauth/token"
           }
         }
       }

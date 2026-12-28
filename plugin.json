@@ -31,6 +31,8 @@
       "category": "Productivity & IT Administration",
       "auth": {
         "type": "mixed",
+        "authorizationUrl": "https://thecloudbrief.com/oauth/authorize",
+        "tokenUrl": "https://thecloudbrief.com/oauth/token",
         "resourceMetadataUrl": "https://thecloudbrief.com/.well-known/oauth-protected-resource"
       },
       "supportEmail": "amit@thecloudbrief.com",
