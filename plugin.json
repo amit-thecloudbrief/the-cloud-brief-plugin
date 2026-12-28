@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "the-cloud-brief",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Independent Google Workspace and Cloud admin briefing, plan comparisons, limits, Microsoft 365 equivalents, live email authentication checks, and subscriber-only weekly admin and employee digests.",
   "author": {
     "name": "Amit Kumar Acharya",
@@ -53,6 +53,54 @@
         "composerIcon": "./assets/icon.png"
       },
       "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Audit domain email authentication",
+              "prompt": "Check SPF, DKIM, DMARC, and MTA-STS records for google.com and summarize any fixes needed.",
+              "tools_triggered": "check_email_auth",
+              "expected_behavior": "Calls check_email_auth with domain google.com and summarizes MX provider, check statuses, and official Google source links."
+            },
+            {
+              "description": "Compare two Google Workspace plans",
+              "prompt": "Compare Google Workspace Business Standard and Enterprise Plus features.",
+              "tools_triggered": "get_plan_features",
+              "expected_behavior": "Calls get_plan_features for business-standard and enterprise-plus and lists feature differences with official Google source links and no prices."
+            },
+            {
+              "description": "Look up a Google Workspace service limit",
+              "prompt": "What is the item limit in a Google Workspace shared drive?",
+              "tools_triggered": "get_limits",
+              "expected_behavior": "Calls get_limits for shared drive items and returns the confirmed limit, last checked date, and Google documentation link."
+            },
+            {
+              "description": "Translate a Microsoft 365 product to Workspace",
+              "prompt": "What is the closest Google Workspace equivalent to Microsoft Intune and which plans include it?",
+              "tools_triggered": "translate_microsoft_365",
+              "expected_behavior": "Calls translate_microsoft_365 with query Intune and explains the closest Workspace match, differences, and plan availability."
+            },
+            {
+              "description": "List upcoming default-on Workspace changes",
+              "prompt": "Which Google Workspace changes are turning on by default soon and how do admins control them?",
+              "tools_triggered": "get_changes_on_by_default",
+              "expected_behavior": "Calls get_changes_on_by_default and lists upcoming default-on changes, rollout dates when stated, Admin console settings, and Google announcement links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated travel booking request",
+              "prompt": "Book a flight from Pune to Delhi for next Tuesday under 6000 INR."
+            },
+            {
+              "description": "General Python coding request",
+              "prompt": "Write a Python script to sort a CSV file by the second column."
+            },
+            {
+              "description": "Out-of-scope pricing request",
+              "prompt": "What is the current per-user monthly price of Google Workspace Enterprise Plus in USD?"
+            }
+          ]
+        },
         "commerce": false,
         "commerce_description": "This plugin is free and does not sell products or process payments."
       },
