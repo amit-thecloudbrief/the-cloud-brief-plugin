@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.amit-thecloudbrief/the-cloud-brief",
+  "title": "The Cloud Brief",
+  "description": "Read-only Google Workspace admin MCP server: DNS auth audit, plans, limits, changes, digests.",
+  "websiteUrl": "https://thecloudbrief.com/mcp-docs",
+  "repository": {
+    "url": "https://github.com/amit-thecloudbrief/the-cloud-brief-plugin",
+    "source": "github"
+  },
+  "version": "1.0.5",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://thecloudbrief.com/mcp"
+    }
+  ]
+}
